@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenwriting lab</title>
+<meta name="claude:search" content="An interactive screenwriting course in the style of a coding bootcamp. Each lesson explains one part of script format or craft, and you type into an editor beside it while checks turn green and a formatted script page renders live. It looks like a black-and-white early 1980s desktop with windows, a menu bar and yellow buttons. Also called a screenplay tutorial, Fountain format trainer or script writing exercises.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--desk:light-dark(#9a9a9a,#0a0a23);--dot:light-dark(#6e6e6e,#2a2a40);
+--win:light-dark(#fff,#1b1b32);--ink:light-dark(#0a0a23,#f5f6f7);--line:light-dark(#0a0a23,#d0d0d5);
+--soft:light-dark(#ececec,#2a2a40);--yel:#f1be32;--yelb:#feac32;--ok:light-dark(#00703c,#acd157);--bad:light-dark(#b00020,#ff8a8a);
+--paper:light-dark(#fff,#20203a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.55 'Pixelify Sans',system-ui,sans-serif;overflow-x:clip;
+background-color:var(--desk);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:4px 4px}
+button,textarea,input{font:inherit;color:inherit}
+.menu{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;padding:6px 16px;background:var(--win);border-bottom:2px solid var(--line);font-family:'Pixelify Sans',system-ui,sans-serif;font-size:16px}
+.menu b{font-weight:700;margin-right:6px}
+.menu .m{position:relative}
+.menu .mb{min-height:36px;padding:4px 10px;border:0;background:none;cursor:pointer;font:inherit}
+.menu .mb[aria-expanded=true]{background:var(--ink);color:var(--win)}
+.menu .mb:focus-visible,.dd button:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
+.dd{position:absolute;top:100%;left:0;min-width:240px;background:var(--win);border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:4px 0;display:none;z-index:10}
+.dd.open{display:block}
+.dd button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:40px;padding:6px 14px;border:0;background:none;text-align:left;cursor:pointer;font:inherit}
+.dd button:hover,.dd button:focus{background:var(--ink);color:var(--win)}
+.dd button[disabled]{opacity:.45;pointer-events:none}
+.dd hr{border:0;border-top:2px dotted var(--line);margin:4px 0}
+.dd kbd{font:inherit;opacity:.7}
+.modal{position:fixed;inset:0;display:none;place-items:center;padding:16px;background:rgba(0,0,0,.35);z-index:20}
+.modal.open{display:grid}
+.modal .w{width:min(640px,100%);max-height:85vh;overflow:auto}
+.modal table{border-collapse:collapse;width:100%;font-size:16px}
+.modal td{border-bottom:1px dotted var(--line);padding:6px 8px;vertical-align:top}
+.modal td:first-child{font-family:VT323,monospace;font-size:19px;white-space:pre}
+.menu .prog{margin-left:auto;display:flex;align-items:center;gap:8px}
+.bar{width:120px;height:14px;border:2px solid var(--line);background:var(--win)}
+.bar i{display:block;height:100%;background:var(--ink)}
+main{max-width:1400px;margin:0 auto;padding:22px max(16px,2vw) 40px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.lessons{grid-column:1/-1}}
+.w{background:var(--win);border:2px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.tb{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border-bottom:2px solid var(--line);
+background:repeating-linear-gradient(var(--win) 0 2px,var(--line) 2px 3px);background-clip:content-box;padding-block:6px}
+.tb span{background:var(--win);padding:0 8px;font:700 15px/18px 'Pixelify Sans',system-ui,sans-serif;margin:0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .box{width:16px;height:16px;border:2px solid var(--line);background:var(--win);flex:none}
+.in{padding:18px 20px}
+.lessons .in{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.chip{min-height:44px;padding:6px 12px;border:2px solid var(--line);background:var(--win);cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px}
+.chip[aria-current=true]{background:var(--ink);color:var(--win)}
+.chip .t{width:18px;height:18px;border:2px solid currentColor;display:grid;place-items:center;font-size:12px;line-height:1;flex:none}
+h1{font:700 clamp(30px,4vw,42px)/1.05 'Pixelify Sans',system-ui,sans-serif;margin:0 0 6px}
+.kick{font-size:15px;margin:0 0 14px;opacity:.8}
+h3{font:700 18px/1.2 'Pixelify Sans',system-ui,sans-serif;margin:22px 0 6px}
+.lesson p{margin:0 0 12px;max-width:66ch}
+.lesson ul{padding-left:20px;margin:0 0 12px}
+code{font-family:VT323,Menlo,monospace;background:var(--soft);padding:0 4px;overflow-wrap:anywhere}
+pre{font:19px/1.2 VT323,Menlo,monospace;background:var(--soft);border:2px solid var(--line);padding:12px;overflow-x:auto;margin:0 0 12px}
+.task{border:2px dashed var(--line);padding:12px 14px;margin-top:16px}
+.task h3{margin-top:0}
+.why{border-left:6px solid var(--yel);padding:4px 0 4px 12px;margin:14px 0}
+.right{display:grid;gap:22px;align-content:start}
+textarea{display:block;width:100%;min-height:300px;resize:vertical;border:0;border-bottom:2px solid var(--line);padding:14px 16px;background:var(--paper);font:20px/1.25 VT323,Menlo,monospace;outline:none;tab-size:4}
+textarea:focus-visible{box-shadow:inset 0 0 0 3px var(--yel)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding:12px}
+.btn{min-height:44px;padding:8px 16px;border:2px solid var(--line);background:var(--win);cursor:pointer;font-weight:700}
+.btn.y{background:linear-gradient(var(--yel),var(--yelb));color:#0a0a23;border-color:#0a0a23}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible+label{outline:3px solid var(--yel);outline-offset:2px}
+.btn:active{transform:translate(2px,2px)}
+.tests{list-style:none;margin:0;padding:8px 16px 16px}
+.tests li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);align-items:flex-start}
+.tests li:last-child{border:0}
+.mk{flex:none;width:22px;height:22px;border:2px solid var(--line);display:grid;place-items:center;font:700 14px/1 'Pixelify Sans',sans-serif;margin-top:1px}
+.pass .mk{background:var(--ok);border-color:var(--ok);color:var(--win)}
+.fail .mk{color:var(--bad);border-color:var(--bad)}
+.self input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.status{padding:10px 16px;font:700 16px 'Pixelify Sans',system-ui,sans-serif;border-bottom:2px solid var(--line)}
+.status.done{background:var(--yel);color:#0a0a23}
+.page{background:var(--paper);margin:16px;border:1px solid var(--line);box-shadow:3px 3px 0 var(--line);padding:clamp(18px,5%,48px) clamp(14px,8%,72px);font:15px/1.25 'Courier Prime',monospace;min-height:220px;overflow-x:auto}
+.page p{margin:0 0 1.1em;white-space:pre-wrap}
+.page .scene{font-weight:700;text-transform:uppercase;margin-top:1.4em}
+.page .char{margin:0;padding-left:37%;text-transform:uppercase}
+.page .paren{margin:0;padding-left:28%;padding-right:22%}
+.page .dlg{padding-left:18%;padding-right:18%;margin-bottom:1.1em}
+.page .dlg.c{margin-bottom:0}
+.page .trans{text-align:right;text-transform:uppercase}
+.page .center{text-align:center}
+.page .section{text-align:center;font-weight:700;text-decoration:underline;text-transform:uppercase;margin-top:1.4em}
+.page .tp{text-align:center;padding:2em 0 3em;border-bottom:1px dashed var(--line);margin-bottom:2em}
+.page .tp .tt{font-weight:700;text-transform:uppercase;text-decoration:underline}
+.empty{opacity:.6;font-style:italic}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--win);border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:10px 16px;font-weight:700;display:none;z-index:9}
+footer{border-top:2px solid var(--line);background:var(--win);padding:10px 16px;text-align:center;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="menu" role="banner"><b>Screenwriting lab</b><div class="m"><button class="mb" id="mb-file" aria-haspopup="true" aria-expanded="false">File</button><div class="dd" id="dd-file" role="menu"></div></div><div class="m"><button class="mb" id="mb-edit" aria-haspopup="true" aria-expanded="false">Edit</button><div class="dd" id="dd-edit" role="menu"></div></div><div class="m"><button class="mb" id="mb-format" aria-haspopup="true" aria-expanded="false">Format</button><div class="dd" id="dd-format" role="menu"></div></div><div class="m"><button class="mb" id="mb-lessons" aria-haspopup="true" aria-expanded="false">Lessons</button><div class="dd" id="dd-lessons" role="menu"></div></div>
+<div class="prog"><span id="pct">0 of 8 done</span><div class="bar" aria-hidden="true"><i id="pbar" style="width:0"></i></div></div></div>
+<main>
+<section class="w lessons" aria-label="Lessons"><div class="tb"><div class="box"></div><span>Lessons</span></div><div class="in" id="chips"></div></section>
+<section class="w lesson" aria-live="polite"><div class="tb"><div class="box"></div><span id="ltb">Lesson</span></div><div class="in" id="lesson"><h1>Screenwriting lab</h1><p>Loading lessons…</p></div></section>
+<div class="right">
+<section class="w"><div class="tb"><div class="box"></div><span>Your script (Fountain)</span></div>
+<label for="ed" style="position:absolute;left:-9999px">Script editor</label>
+<textarea id="ed" spellcheck="true" placeholder="Type your script here…"></textarea>
+<div class="acts"><button class="btn y" id="check">Check your script</button><button class="btn" id="copy">Copy for feedback</button><button class="btn" id="reset">Reset lesson</button><button class="btn" id="prev">Previous lesson</button><button class="btn" id="next">Next lesson</button></div></section>
+<section class="w"><div class="tb"><div class="box"></div><span>Tests</span></div><div class="status" id="status">Write something, then press Check.</div><ul class="tests" id="tests"></ul></section>
+<section class="w"><div class="tb"><div class="box"></div><span>Page preview</span></div><div class="page" id="page"></div></section>
+</div>
+</main>
+<footer>© 2026 Benjamin Mulholland LLC. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><section class="w"><div class="tb"><button class="box" id="mclose" aria-label="Close" style="cursor:pointer;padding:0"></button><span id="mt">Fountain cheat sheet</span></div><div class="in" id="mbody"></div><div class="acts"><button class="btn y" id="mok">OK</button></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function parse(src){
+  const lines=src.replace(/\r/g,'').split('\n');let i=0;const title={};
+  if(/^(title|credit|author|authors|source|draft date|contact|episode|notes?)\s*:/i.test(lines[0]||'')){
+    let key=null;
+    while(i<lines.length&&lines[i].trim()!==''){
+      const m=lines[i].match(/^\s*([A-Za-z ]+):\s*(.*)$/);
+      if(m){key=m[1].trim().toLowerCase();title[key]=m[2].trim()}
+      else if(key)title[key]=((title[key]||'')+' '+lines[i].trim()).trim();
+      i++}
+  }
+  const els=[];const blank=k=>k<0||k>=lines.length||lines[k].trim()==='';
+  while(i<lines.length){
+    const s=lines[i].trim();
+    if(s===''){i++;continue}
+    if(/^#+/.test(s)){els.push({t:'section',x:s.replace(/^#+\s*/,'')});i++;continue}
+    if(blank(i-1)&&(/^\.[A-Za-z]/.test(s)||/^(INT|EXT|EST|INT\.?\/EXT|I\/E)[\. ]/i.test(s))){els.push({t:'scene',x:s.replace(/^\./,'')});i++;continue}
+    if(/^>.*<$/.test(s)){els.push({t:'center',x:s.slice(1,-1).trim()});i++;continue}
+    if(blank(i-1)&&blank(i+1)&&(/^[A-Z0-9 .\-']+TO:$/.test(s)||/^>/.test(s))){els.push({t:'trans',x:s.replace(/^>\s*/,'')});i++;continue}
+    const base=s.replace(/^@/,'').replace(/\s*\^$/,'').replace(/\s*\(.*?\)\s*/g,' ').trim();
+    const isChar=blank(i-1)&&!blank(i+1)&&(s[0]==='@'||(/[A-Z]/.test(base)&&!/[a-z]/.test(base)&&base.length<40));
+    if(isChar){
+      const ext=(s.match(/\((.*?)\)/)||[])[1]||'';
+      els.push({t:'char',x:s.replace(/^@/,''),who:base,ext});i++;
+      while(i<lines.length&&lines[i].trim()!==''){
+        const d=lines[i].trim();
+        els.push(/^\(.*\)$/.test(d)?{t:'paren',x:d,who:base}:{t:'dlg',x:d,who:base});i++}
+      continue}
+    const buf=[];
+    while(i<lines.length&&lines[i].trim()!==''){buf.push(lines[i].replace(/^!/,''));i++}
+    els.push({t:'action',x:buf.join('\n')});
+  }
+  return{els,title};
+}
+
+function render(P){
+  let h='';const T=P.title;
+  if(Object.keys(T).length){
+    h+='<div class="tp">'+(T.title?'<p class="tt">'+esc(T.title)+'</p>':'')+(T.episode?'<p>'+esc(T.episode)+'</p>':'')+(T.credit?'<p>'+esc(T.credit)+'</p>':'')+((T.author||T.authors)?'<p>'+esc(T.author||T.authors)+'</p>':'')+(T['draft date']?'<p>'+esc(T['draft date'])+'</p>':'')+'</div>'}
+  P.els.forEach((e,k)=>{
+    const nx=P.els[k+1];const cont=nx&&(nx.t==='paren'||nx.t==='dlg')&&nx.who===e.who;
+    if(e.t==='dlg')h+='<p class="dlg'+(cont?' c':'')+'">'+esc(e.x)+'</p>';
+    else h+='<p class="'+e.t+'">'+esc(e.x)+'</p>'});
+  return h||'<p class="empty">Your formatted page shows up here as you type.</p>';
+}
+
+const of=(P,t)=>P.els.filter(e=>e.t===t);
+const actionText=P=>of(P,'action').map(e=>e.x).join('\n');
+const TIMES=/\s[-–—]\s*(DAY|NIGHT|MORNING|AFTERNOON|EVENING|DUSK|DAWN|SUNSET|SUNRISE|CONTINUOUS|LATER|MOMENTS LATER|SAME)\b/;
+const BRANDS=["Coca-Cola","Coke","Diet Coke","Pepsi","Sprite","Dr Pepper","Red Bull","Monster","Gatorade","Starbucks","Dunkin","McDonald's","Burger King","Wendy's","Taco Bell","Chipotle","Subway","Domino's","Apple","iPhone","iPad","MacBook","AirPods","Apple Watch","Samsung","Galaxy","Google","Pixel","Nike","Air Jordan","Jordans","Adidas","Converse","Vans","Reebok","Puma","New Balance","Levi's","Patagonia","North Face","Carhartt","Gucci","Prada","Chanel","Dior","Louis Vuitton","Hermès","Rolex","Omega","Casio","Ray-Ban","Oakley","Tesla","Ford","Mustang","Toyota","Prius","Honda","Civic","Jeep","BMW","Mercedes","Subaru","Volvo","Porsche","Chevy","Chevrolet","Uber","Lyft","Amazon","Netflix","Spotify","Sony","PlayStation","Xbox","Nintendo","Doritos","Cheetos","Oreo","Pringles","Heinz","Tabasco","Cheerios","Heineken","Budweiser","Bud Light","Corona","Guinness","Jack Daniel's","Absolut","Fiji","Dasani","LaCroix","Polaroid","Canon","GoPro","Peloton","Yeti","Stanley","Hydro Flask","Ikea","Target","Walmart","Supreme","Timberland","Dr. Martens","Crocs","Under Armour","Lululemon","Uniqlo","Zara","H&M","Visa","Mastercard","FedEx","UPS","Zippo","Bic","Sharpie","Post-it","Tic Tac","Kleenex","Band-Aid","Marlboro","Vespa","Harley","Harley-Davidson","Instagram","TikTok","Zoom","Tinder","DoorDash","Nespresso","Keurig","Dyson","Bose","Beats","JBL","Moleskine"];
+const brandRe=new RegExp('(^|[^A-Za-z])('+BRANDS.map(b=>b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z])');
+const WARD=/\b(jackets?|coats?|parkas?|hoodies?|sweaters?|cardigans?|shirts?|t-shirts?|tees?|blouses?|dress(es)?|skirts?|jeans|pants|trousers|shorts|suits?|ties?|scarf|scarves|hats?|caps?|beanies?|sneakers|trainers|boots|heels|shoes|loafers|sandals|sunglasses|glasses|watch|uniforms?|scrubs|aprons?|gloves|blazers?|vests?|leggings|sweatshirts?|backpacks?|purses?|handbags?|tote|robe|pajamas|overalls|jersey)\b/i;
+const PAST=/\b(walked|looked|was|were|said|had|turned|went|grabbed|smiled|picked)\b/i;
+
+const L=[
+{id:'headings',name:'Scene headings',kick:'Every scene starts by telling us where and when.',
+body:`<p>A <b>scene heading</b> (also called a slugline) opens every scene. It has three parts, always in capitals:</p>
+<pre>INT. HOSPITAL WAITING ROOM - NIGHT</pre>
+<ul><li><code>INT.</code> means interior (inside), <code>EXT.</code> means exterior (outside). <code>INT./EXT.</code> is for a car or a doorway.</li>
+<li>The location, as specific as the crew needs: <code>MAYA'S CAR</code> beats <code>CAR</code>.</li>
+<li>A space, a dash, a space, then the time: usually <code>DAY</code> or <code>NIGHT</code>.</li></ul>
+<p>Start a new heading whenever the location or the time jumps. In Fountain (the plain-text format you're typing in), put a blank line before each heading so it's recognized.</p>
+<div class="why"><b>Why it matters:</b> the production breaks a script down scene by scene from its headings, to schedule shoots and book locations.</div>`,
+task:'Write two scene headings with a blank line between them: one interior, one exterior, one DAY and one NIGHT.',
+start:'',
+tests:[
+['There is at least one scene heading',P=>of(P,'scene').length>0],
+['One heading starts with INT.',P=>of(P,'scene').some(e=>/^INT[\. ]/i.test(e.x)&&!/^INT\.?\/EXT/i.test(e.x))],
+['One heading starts with EXT.',P=>of(P,'scene').some(e=>/^EXT[\. ]/i.test(e.x))],
+['Every heading ends with " - " and a time like DAY or NIGHT',P=>of(P,'scene').length>0&&of(P,'scene').every(e=>TIMES.test(e.x.toUpperCase()))],
+['You used both DAY and NIGHT',P=>{const s=of(P,'scene').map(e=>e.x.toUpperCase()).join(' ');return/\bDAY\b/.test(s)&&/\bNIGHT\b/.test(s)}],
+['Headings are typed in all capitals',P=>of(P,'scene').length>0&&of(P,'scene').every(e=>e.x===e.x.toUpperCase())]]},
+
+{id:'action',name:'Action lines',kick:'Write only what the camera can see and hear.',
+body:`<p><b>Action</b> (also called description) is everything that isn't dialogue. It's always in the <b>present tense</b>, because a script describes a film playing right now.</p>
+<pre>MAYA (30s), scrubs under a parka, feeds a dollar
+into a vending machine. It eats it.
+
+She thumps the glass. Nothing.</pre>
+<ul><li>The first time a character appears, their name is in CAPITALS with an age: <code>MAYA (30s)</code>. After that, normal case.</li>
+<li>Keep paragraphs to three or four lines. White space makes a script fast to read.</li>
+<li>No thoughts or backstory the audience can't see. "She's furious" is weaker than "She thumps the glass."</li></ul>
+<div class="why"><b>Why it matters:</b> action lines are where the props, costume and art departments find everything they need to make.</div>`,
+task:'Under the heading, write two or three short action paragraphs that introduce one character with an age, and show what they are doing.',
+start:'INT. LAUNDROMAT - NIGHT\n\n',
+tests:[
+['There is a scene heading',P=>of(P,'scene').length>0],
+['There are at least two action paragraphs',P=>of(P,'action').length>=2],
+['A character is introduced in CAPS with an age, like MAYA (30s)',P=>/\b[A-Z][A-Z'\-]+(?: [A-Z][A-Z'\-]+)*\s*\((?:\d{1,2}s?|late \d0s|early \d0s|mid-?\d0s|[a-z]+ties|teens?)\)/i.test(actionText(P))&&/\b[A-Z]{2,}/.test(actionText(P))],
+['It reads in the present tense (no "walked", "was", "said"…)',P=>of(P,'action').length>0&&!PAST.test(actionText(P))],
+['No action paragraph runs longer than about four lines (300 characters)',P=>of(P,'action').length>0&&of(P,'action').every(e=>e.x.length<=300)]]},
+
+{id:'dialogue',name:'Characters and dialogue',kick:'A name in capitals, then what they say.',
+body:`<p>To make someone speak, write their name in CAPITALS on its own line (the <b>character cue</b>), and their words on the very next line (the <b>dialogue</b>). Leave a blank line before the cue and after the speech.</p>
+<pre>MAYA
+You have one job.
+
+DEV
+Technically it has two. Snacks and
+taking your money.</pre>
+<ul><li>Use the same name every time. If she's MAYA once, don't switch to DR. CHEN.</li>
+<li>Real people interrupt, dodge and answer the wrong question. Keep speeches short.</li></ul>
+<div class="why"><b>Why it matters:</b> character cues are how casting counts speaking parts and how scripts get split into each actor's sides.</div>`,
+task:'Add a second character (introduce them in the action) and write a short exchange of at least four speeches between the two.',
+start:'INT. LAUNDROMAT - NIGHT\n\nMAYA (30s), scrubs under a parka, feeds a dollar into a vending machine. It eats it.\n\nShe thumps the glass. Nothing.\n\n',
+tests:[
+['There are at least two different speakers',P=>new Set(of(P,'char').map(e=>e.who)).size>=2],
+['There are at least four speeches',P=>of(P,'char').length>=4],
+['Every speaker was introduced in CAPS in an action line first',P=>{const a=actionText(P);const w=[...new Set(of(P,'char').map(e=>e.who))];return w.length>0&&w.every(n=>a.includes(n))}],
+['Speakers alternate at least once (no monologue)',P=>{const c=of(P,'char');return c.some((e,k)=>k&&e.who!==c[k-1].who)}],
+['No single speech runs over 60 words',P=>{const by={};let cur=-1;P.els.forEach(e=>{if(e.t==='char')cur++;if(e.t==='dlg')by[cur]=(by[cur]||0)+e.x.split(/\s+/).length});return Object.values(by).length>0&&Object.values(by).every(n=>n<=60)}]]},
+
+{id:'paren',name:'Parentheticals and extensions',kick:'Small tools for how and where a line is spoken.',
+body:`<p>A <b>parenthetical</b> sits between the cue and the dialogue and gives a tiny direction. Use them sparingly, a few words at most:</p>
+<pre>DEV
+(not looking up)
+Kick it. Bottom left.</pre>
+<p>An <b>extension</b> goes after the name and says where the voice comes from:</p>
+<ul><li><code>(O.S.)</code> off screen: the character is in the scene but we can't see them.</li>
+<li><code>(V.O.)</code> voice-over: narration, or a voice on the phone.</li>
+<li><code>(CONT'D)</code> continued: the same person keeps talking after an action line.</li></ul>
+<div class="why"><b>Why it matters:</b> a voice-over is recorded separately, so <code>(V.O.)</code> tells the sound team which lines to schedule in a booth.</div>`,
+task:'Add one parenthetical and one extension, such as a voice from the back room, to your scene.',
+start:'INT. LAUNDROMAT - NIGHT\n\nMAYA (30s), scrubs under a parka, feeds a dollar into a vending machine. It eats it.\n\nDEV (20s), headphones around his neck, folds towels at the counter.\n\nMAYA\nYou have one job.\n\nDEV\nTechnically it has two.\n\n',
+tests:[
+['There is a parenthetical line like (beat) under a cue',P=>of(P,'paren').length>0],
+['Parentheticals are short: five words or fewer',P=>of(P,'paren').length>0&&of(P,'paren').every(e=>e.x.split(/\s+/).length<=5)],
+["A cue uses an extension: (O.S.), (V.O.) or (CONT'D)",P=>of(P,'char').some(e=>/^(O\.S\.|V\.O\.|CONT'?D|O\.C\.)$/i.test(e.ext.trim()))],
+['The extended speaker is someone we already know',P=>{const c=of(P,'char');const x=c.filter(e=>e.ext);return x.length>0&&x.every(e=>actionText(P).includes(e.who)||c.some(o=>!o.ext&&o.who===e.who))}]]},
+
+{id:'cutting',name:'Moving between scenes',kick:'Cut in late, get out early.',
+body:`<p>Scripts move forward by cutting. Every new place or time gets a new heading. A good rule: <b>start a scene as late as you can and leave as early as you can</b>. Skip the hellos and goodbyes.</p>
+<p>A <b>transition</b> sits on the right edge and ends in <code>TO:</code>, like <code>CUT TO:</code> or <code>SMASH CUT TO:</code>. Modern scripts use them rarely, because a new heading already implies a cut. Save them for a jolt.</p>
+<pre>She slams the machine. The lights go out.
+
+SMASH CUT TO:
+
+EXT. LAUNDROMAT - CONTINUOUS</pre>
+<div class="why"><b>Why it matters:</b> pace lives in the cuts. Short scenes in new places keep a reader turning pages.</div>`,
+task:'Make it at least three scenes in at least two different places, with one transition. Every scene needs something in it.',
+start:'',
+tests:[
+['There are at least three scene headings',P=>of(P,'scene').length>=3],
+['At least two different locations',P=>new Set(of(P,'scene').map(e=>e.x.toUpperCase().replace(/^[^ ]+\s+/,'').split(/\s[-–—]\s/)[0].trim())).size>=2],
+['There is one transition ending in TO:',P=>of(P,'trans').length>=1],
+['Every scene has action or dialogue after its heading',P=>{let ok=of(P,'scene').length>0,seen=null;P.els.forEach(e=>{if(e.t==='scene'){if(seen===false)ok=false;seen=false}else if(e.t==='action'||e.t==='dlg')seen=true});return ok&&seen!==false}]]},
+
+{id:'craft',name:'Making a scene work',kick:'Want, obstacle, turn.',
+body:`<p>Format is the easy part. A scene <b>works</b> when:</p>
+<ul><li><b>Someone wants something</b> specific, right now: the dollar back, a confession, a ride.</li>
+<li><b>Something is in the way</b>: another person, a machine, their own pride.</li>
+<li><b>It turns.</b> By the end, the situation has changed. Someone wins, loses or learns something. If nothing changed, the scene can be cut.</li>
+<li><b>Subtext.</b> People rarely say what they feel. "Technically it has two jobs" is a joke, but it might also be Dev flirting.</li></ul>
+<p>Break up talk with action, so we have something to watch.</p>
+<p>The computer can only check the shape. Tick the craft boxes honestly, then press <b>Copy for feedback</b> and share it with a writing partner.</p>`,
+task:'Write one complete scene (one heading) where a character wants something, gets blocked, and the situation turns by the end.',
+start:'',
+tests:[
+['Exactly one scene heading (one scene)',P=>of(P,'scene').length===1],
+['At least six speeches',P=>of(P,'char').length>=6],
+['There is action between the speeches, not just talking heads',P=>{const f=P.els.findIndex(e=>e.t==='char');let l=-1;P.els.forEach((e,k)=>{if(e.t==='char')l=k});return f>=0&&P.els.slice(f,l).some(e=>e.t==='action')}],
+['Self-check: a character wants something specific',null],
+['Self-check: something or someone is in the way',null],
+['Self-check: the situation is different at the end (the turn)',null],
+['Self-check: at least one line means more than it says',null]]},
+
+{id:'placement',name:'Writing for placement',kick:'Brands, props, wardrobe and locations, written so the crew can find them.',
+body:`<p>Most scripts say "a soda" or "her phone". A script written to test product placement is specific in the action lines:</p>
+<pre>INT. DEV'S APARTMENT - KITCHEN - NIGHT
+
+Dev, in a faded Carhartt hoodie, cracks open a
+Red Bull and props his iPhone against the toaster.</pre>
+<ul><li><b>Props</b>: anything a character touches. Name the brand once, then it can be "the can".</li>
+<li><b>Wardrobe</b>: describe what someone wears when we first see them, or when it changes.</li>
+<li><b>Locations</b>: specific headings, with sub-locations like <code>APARTMENT - KITCHEN</code>.</li>
+<li>Keep it natural. If a brand reads like an advert, a real writer would cut it.</li></ul>
+<div class="why"><b>Why it matters:</b> every named prop and costume ends up on a breakdown sheet. Specific writing gives the crew, and any brand partners, something real to work with.</div>`,
+task:'Write a scene that names at least one real brand in the action, describes a piece of wardrobe, and has a specific location.',
+start:'',
+tests:[
+['There is a scene heading',P=>of(P,'scene').length>0],
+['The location has a sub-location (like APARTMENT - KITCHEN) or is at least two words',P=>of(P,'scene').some(e=>{const l=e.x.replace(/^[^ ]+\s+/,'');return(l.match(/\s[-–—]\s/g)||[]).length>=2||l.split(/\s[-–—]\s/)[0].trim().split(/\s+/).length>=2})],
+['A real brand is named in an action line',P=>brandRe.test(actionText(P))],
+['Wardrobe is described (jacket, sneakers, dress…)',P=>WARD.test(actionText(P))],
+['A character is introduced in CAPS',P=>/\b[A-Z]{2,}(?: [A-Z]{2,})*\s*\(/.test(actionText(P))],
+['Self-check: the brand reads naturally, not like an advert',null]]},
+
+{id:'episodic',name:'Title page and episodes',kick:'What turns scenes into an episode you can upload.',
+body:`<p>A script starts with a <b>title page</b>. In Fountain, it's a block of <code>Key: value</code> lines at the very top:</p>
+<pre>Title: Night Shift
+Episode: 101 "Out of Order"
+Credit: Written by
+Author: Your Name
+Draft date: December 14, 2026</pre>
+<p>A TV episode is split into <b>acts</b>. Many hour-long shows open with a <b>teaser</b> or <b>cold open</b>, then four or five acts, each ending on a small cliffhanger before an ad break. In Fountain, write act breaks as sections starting with <code>#</code>:</p>
+<pre># COLD OPEN
+...
+# ACT ONE
+...
+&gt;END OF ACT ONE&lt;</pre>
+<p>Lines wrapped in <code>&gt; &lt;</code> are centered. Final Draft, Highland and Fade In can open a .fountain file and save it as .fdx.</p>
+<div class="why"><b>Why it matters:</b> act breaks are where commercials go and where cliffhangers land, so a TV reader looks for them first.</div>`,
+task:'Write a title page with a title, episode and author, then a cold open and Act One, each with at least one scene.',
+start:'',
+tests:[
+['The title page has a Title:',P=>!!P.title.title],
+['It has an Episode: line',P=>!!P.title.episode],
+['It has an Author: (and ideally a Credit:)',P=>!!(P.title.author||P.title.authors)],
+['There is a # COLD OPEN or # TEASER section',P=>of(P,'section').some(e=>/cold open|teaser/i.test(e.x))],
+['There is a # ACT ONE section',P=>of(P,'section').some(e=>/act (one|1|i)\b/i.test(e.x))],
+['Each section has at least one scene heading under it',P=>{const s=of(P,'section');if(!s.length)return false;let ok=true,has=null;P.els.forEach(e=>{if(e.t==='section'){if(has===false)ok=false;has=false}else if(e.t==='scene')has=true});return ok&&has!==false}],
+['Act One ends with a centered END OF ACT ONE',P=>of(P,'center').some(e=>/end of act (one|1|i)\b/i.test(e.x))]]}
+];
+
+const KEY='swlab-v1';let S={cur:0,drafts:{},self:{},done:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const ed=$('ed');let checked=false;
+
+function chips(){
+  $('chips').innerHTML=L.map((l,k)=>`<button class="chip" data-k="${k}" aria-current="${k===S.cur}"><span class="t">${S.done[l.id]?'✓':k+1}</span>${esc(l.name)}</button>`).join('');
+  const n=L.filter(l=>S.done[l.id]).length;
+  $('pct').textContent=n+' of '+L.length+' done';$('pbar').style.width=(n/L.length*100)+'%';
+}
+function show(k,push){
+  S.cur=Math.max(0,Math.min(L.length-1,k));const l=L[S.cur];checked=false;
+  $('ltb').textContent='Lesson '+(S.cur+1)+' of '+L.length;
+  $('lesson').innerHTML=`<h1>${esc(l.name)}</h1><p class="kick">${esc(l.kick)}</p>${l.body}<div class="task"><h3>Your task</h3><p>${esc(l.task)}</p></div>`;
+  ed.value=S.drafts[l.id]??l.start;
+  if(push!==false&&location.hash!=='#'+l.id)history.replaceState(null,'','#'+l.id);
+  $('prev').textContent=S.cur===0?'Last lesson':'Previous lesson';
+  $('next').textContent=S.cur===L.length-1?'Back to lesson 1':'Next lesson';
+  chips();update();save();
+}
+function results(){
+  const l=L[S.cur],P=parse(ed.value);
+  return{P,r:l.tests.map((t,k)=>({d:t[0],self:!t[1],ok:t[1]?!!(()=>{try{return t[1](P)}catch(e){return false}})():!!(S.self[l.id]||{})[k]}))};
+}
+function update(){
+  const l=L[S.cur],{P,r}=results();
+  $('page').innerHTML=render(P);
+  $('tests').innerHTML=r.map((t,k)=>t.self
+    ?`<li class="self ${t.ok?'pass':''}"><input type="checkbox" id="sc${k}" data-k="${k}" ${t.ok?'checked':''}><label for="sc${k}">${esc(t.d)}</label></li>`
+    :`<li class="${t.ok?'pass':(checked?'fail':'')}"><span class="mk">${t.ok?'✓':(checked?'✕':'')}</span><span>${esc(t.d)}</span></li>`).join('');
+  const all=r.every(t=>t.ok),n=r.filter(t=>t.ok).length;
+  const st=$('status');
+  if(all){st.textContent='All tests pass. Nice work! On to the next lesson.';st.className='status done';if(!S.done[l.id]){S.done[l.id]=1;chips();save()}}
+  else{st.textContent=checked?n+' of '+r.length+' passing. Fix the ones marked ✕.':'Write something, then press Check.';st.className='status'}
+}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)}
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(+b.dataset.k)});
+ed.addEventListener('input',()=>{S.drafts[L[S.cur].id]=ed.value;save();update()});
+ed.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();checked=true;update()}});
+$('check').addEventListener('click',()=>{checked=true;update()});
+$('reset').addEventListener('click',()=>{const l=L[S.cur];delete S.drafts[l.id];delete S.self[l.id];ed.value=l.start;checked=false;save();update();toast('Lesson reset')});
+$('prev').addEventListener('click',()=>show(S.cur===0?L.length-1:S.cur-1));
+$('next').addEventListener('click',()=>show(S.cur===L.length-1?0:S.cur+1));
+$('tests').addEventListener('change',e=>{const k=e.target.dataset.k;if(k==null)return;const id=L[S.cur].id;S.self[id]=S.self[id]||{};S.self[id][k]=e.target.checked;save();update()});
+$('copy').addEventListener('click',async()=>{
+  const l=L[S.cur],{r}=results();
+  const txt=`Feedback please on Lesson ${S.cur+1}: ${l.name}\nTests: ${r.filter(t=>t.ok).length} of ${r.length} passing\n\n${ed.value}`;
+  try{await navigator.clipboard.writeText(txt);toast('Copied. Paste it wherever you get notes.')}catch(e){ed.select();toast('Copy blocked: your script is selected, press Cmd+C')}
+});
+
+const CHEAT=[["INT. PLACE - NIGHT","Scene heading. Blank line before it."],[".FLASHBACK","Force a scene heading with a leading period."],["MAYA (30s) walks in.","Action. Introduce characters in CAPS."],["MAYA","Character cue: all caps, blank line before, speech right after."],["(quietly)","Parenthetical, under the cue."],["MAYA (V.O.)","Extension: V.O., O.S., CONT'D."],["@McCLANE","Force a character cue that has lowercase letters."],["CUT TO:","Transition: caps, ends in TO:, blank lines around."],["> FADE OUT.","Force a transition."],[">END OF ACT ONE<","Centered text."],["# ACT ONE","Section (act or episode break). Not printed in Final Draft."],["Title: Night Shift","Title page: Key: value lines at the very top."],["!SHE SCREAMS.","Force an all-caps line to stay action."]];
+const ins=t=>{ed.focus();const a=ed.selectionStart,b=ed.selectionEnd,v=ed.value;const pre=a&&v[a-1]!=='\n'?'\n\n':(a&&v[a-2]!=='\n'?'\n':'');ed.setRangeText(pre+t,a,b,'end');ed.dispatchEvent(new Event('input'))};
+let armed=false;
+const MENUS={
+file:()=>[['Copy for feedback',()=>$('copy').click()],['Reset this lesson',()=>$('reset').click()],'-',[armed?'Click again to erase everything':'Reset all progress…',()=>{if(!armed){armed=true;toast('Choose Reset all progress again to confirm');setTimeout(()=>armed=false,5000);return}armed=false;S={cur:0,drafts:{},self:{},done:{}};save();show(0);toast('All progress erased')}]],
+edit:()=>[['Undo','⌘Z',()=>{ed.focus();document.execCommand('undo')}],['Redo','⇧⌘Z',()=>{ed.focus();document.execCommand('redo')}],['Select all','⌘A',()=>{ed.focus();ed.select()}],'-',['Insert scene heading',()=>ins('INT. LOCATION - DAY\n\n')],['Insert character cue',()=>ins('NAME\n')],['Insert parenthetical',()=>ins('(beat)\n')],['Insert transition',()=>ins('CUT TO:\n\n')],['Insert act break',()=>ins('# ACT ONE\n\n')],['Insert title page',()=>{ed.focus();ed.setRangeText('Title: Untitled\nEpisode: 101\nCredit: Written by\nAuthor: Your Name\nDraft date: '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'\n\n',0,0,'end');ed.dispatchEvent(new Event('input'))}]],
+format:()=>[['Fountain cheat sheet…',()=>openModal()],['Check your script','⌘↵',()=>$('check').click()],'-',['Jump to page preview',()=>$('page').scrollIntoView({behavior:'smooth'})]],
+lessons:()=>[['Previous lesson',()=>$('prev').click()],['Next lesson',()=>$('next').click()],'-',...L.map((l,k)=>[(S.done[l.id]?'✓ ':'   ')+(k+1)+'. '+l.name,k===S.cur?'•':'',()=>show(k)])]};
+let openId=null;
+function closeMenus(){document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'));document.querySelectorAll('.mb').forEach(b=>b.setAttribute('aria-expanded','false'));openId=null}
+function openMenu(id){
+  closeMenus();openId=id;const items=MENUS[id]();const dd=$('dd-'+id);
+  dd.innerHTML=items.map((it,k)=>it==='-'?'<hr>':`<button role="menuitem" data-k="${k}"><span>${esc(it[0])}</span>${typeof it[1]==='string'?'<kbd>'+esc(it[1])+'</kbd>':''}</button>`).join('');
+  dd._items=items;dd.classList.add('open');$('mb-'+id).setAttribute('aria-expanded','true');
+}
+document.querySelectorAll('.mb').forEach(b=>{const id=b.id.slice(3);
+  b.addEventListener('click',e=>{e.stopPropagation();openId===id?closeMenus():openMenu(id)});
+  b.addEventListener('mouseenter',()=>{if(openId&&openId!==id)openMenu(id)});
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();openMenu(id);$('dd-'+id).querySelector('button')?.focus()}})});
+document.querySelectorAll('.dd').forEach(dd=>{
+  dd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const it=dd._items[+b.dataset.k];closeMenus();it[it.length-1]()});
+  dd.addEventListener('keydown',e=>{const bs=[...dd.querySelectorAll('button')],i=bs.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus()}
+    if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}})});
+document.addEventListener('click',closeMenus);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();closeModal()}});
+function openModal(){$('mbody').innerHTML='<div class="scroll"><table><tbody>'+CHEAT.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</tbody></table></div>';$('modal').classList.add('open');$('mok').focus()}
+function closeModal(){$('modal').classList.remove('open')}
+$('mok').addEventListener('click',closeModal);$('mclose').addEventListener('click',closeModal);
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+window.addEventListener('hashchange',()=>{const k=L.findIndex(l=>'#'+l.id===location.hash);if(k>=0&&k!==S.cur)show(k,false)});
+const hk=L.findIndex(l=>'#'+l.id===location.hash);
+show(hk>=0?hk:S.cur,hk<0);
+}
+</script>
+</body>
+</html>

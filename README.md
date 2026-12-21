@@ -1,5 +1,7 @@
 # Screenwriting Lab
 
+**Try it:** https://benmulhollandpsl.github.io/Screenwriting_Lab/
+
 An interactive, freeCodeCamp-style course in screenplay writing, dressed as a 1983 black-and-white desktop.
 
 Each lesson explains one part of script format or craft. You type in the editor beside it, press **Check your script**, and the tests turn green. A formatted script page renders live as you type.

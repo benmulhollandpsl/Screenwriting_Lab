@@ -21,6 +21,11 @@ background-color:var(--desk);background-image:radial-gradient(var(--dot) 1px,tra
 button,textarea,input{font:inherit;color:inherit}
 .menu{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;padding:6px 16px;background:var(--win);border-bottom:2px solid var(--line);font-family:'Pixelify Sans',system-ui,sans-serif;font-size:16px}
 .menu b{font-weight:700;margin-right:6px}
+.menu .gh{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:2px 10px;border:2px solid var(--line);box-shadow:2px 2px 0 var(--line);background:var(--win);color:var(--ink);text-decoration:none;font-weight:700}
+.menu .gh:hover{background:var(--ink);color:var(--win)}
+.menu .gh:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.menu .gh:active{transform:translate(2px,2px);box-shadow:none}
+.menu .gh svg{width:14px;height:14px;fill:currentColor;shape-rendering:crispEdges}
 .menu .m{position:relative}
 .menu .mb{min-height:36px;padding:4px 10px;border:0;background:none;cursor:pointer;font:inherit}
 .menu .mb[aria-expanded=true]{background:var(--ink);color:var(--win)}
@@ -38,7 +43,7 @@ button,textarea,input{font:inherit;color:inherit}
 .modal table{border-collapse:collapse;width:100%;font-size:16px}
 .modal td{border-bottom:1px dotted var(--line);padding:6px 8px;vertical-align:top}
 .modal td:first-child{font-family:VT323,monospace;font-size:19px;white-space:pre}
-.menu .prog{margin-left:auto;display:flex;align-items:center;gap:8px}
+.menu .prog{display:flex;align-items:center;gap:8px}
 .bar{width:120px;height:14px;border:2px solid var(--line);background:var(--win)}
 .bar i{display:block;height:100%;background:var(--ink)}
 main{max-width:1400px;margin:0 auto;padding:22px max(16px,2vw) 40px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
@@ -100,7 +105,7 @@ footer{border-top:2px solid var(--line);background:var(--win);padding:10px 16px;
 </head>
 <body>
 <div class="menu" role="banner"><b>Screenwriting Lab</b><div class="m"><button class="mb" id="mb-file" aria-haspopup="true" aria-expanded="false">File</button><div class="dd" id="dd-file" role="menu"></div></div><div class="m"><button class="mb" id="mb-edit" aria-haspopup="true" aria-expanded="false">Edit</button><div class="dd" id="dd-edit" role="menu"></div></div><div class="m"><button class="mb" id="mb-format" aria-haspopup="true" aria-expanded="false">Format</button><div class="dd" id="dd-format" role="menu"></div></div><div class="m"><button class="mb" id="mb-lessons" aria-haspopup="true" aria-expanded="false">Lessons</button><div class="dd" id="dd-lessons" role="menu"></div></div>
-<div class="prog"><span id="pct">0 of 8 done</span><div class="bar" aria-hidden="true"><i id="pbar" style="width:0"></i></div></div></div>
+<a class="gh" href="https://github.com/benmulhollandpsl/Screenwriting_Lab" target="_blank" rel="noopener"><svg viewBox="0 0 7 7" aria-hidden="true"><path d="M1 0h1v1H1zM5 0h1v1H5zM1 1h5v1H1zM0 2h7v3H0zM1 5h2v1H1zM4 5h2v1H4zM2 6h1v1H2zM4 6h1v1H4z"/></svg>GitHub</a><div class="prog"><span id="pct">0 of 8 done</span><div class="bar" aria-hidden="true"><i id="pbar" style="width:0"></i></div></div></div>
 <main>
 <section class="w lessons" aria-label="Lessons"><div class="tb"><div class="box"></div><span>Lessons</span></div><div class="in" id="chips"></div></section>
 <section class="w lesson" aria-live="polite"><div class="tb"><div class="box"></div><span id="ltb">Lesson</span></div><div class="in" id="lesson"><h1>Screenwriting Lab</h1><p>Loading lessons…</p></div></section>

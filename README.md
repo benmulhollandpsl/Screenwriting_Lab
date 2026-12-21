@@ -1,4 +1,4 @@
-# Screenwriting lab
+# Screenwriting Lab
 
 An interactive, freeCodeCamp-style course in screenplay writing, dressed as a 1983 black-and-white desktop.
 
